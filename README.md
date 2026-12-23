@@ -1,10 +1,10 @@
 # Aruzhan Tuletbekova
 
-I hold a BSc in Mathematics from Nazarbayev University and am pursuing an MSc in Computer Science. I was one of 32 students selected from 822 applicants for **Yandex ML School Kazakhstan**.
+Mathematics graduate from Nazarbayev University, currently pursuing an MSc in Computer Science.
 
-I study mathematical optimization. In [GreenGrid Astana](https://github.com/aruzhan1919/greengrid-astana), I explore how to prioritize urban greening under budget constraints. My applied AI work spans image recognition, retail demand prediction and model serving with FastAPI.
+My interests lie at the intersection of machine learning, mathematical optimization and applied research, with a focus on forecasting, computer vision and data-driven decision-making.
 
-I’m looking for early-career roles in ML engineering, AI engineering and applied research.
+Selected for **Yandex ML School Kazakhstan** as one of 32 participants from 822 applicants.
 
 ## Selected projects
 
