@@ -2,7 +2,7 @@
 
 Mathematics graduate from Nazarbayev University, currently pursuing an MSc in Computer Science.
 
-My interests lie at the intersection of machine learning, mathematical optimization and applied research, with a focus on forecasting, computer vision and data-driven decision-making.
+My interests lie in machine learning, mathematical optimization and their applications to real-world problems.
 
 Selected for **Yandex ML School Kazakhstan** as one of 32 participants from 822 applicants.
 
@@ -20,5 +20,3 @@ Selected for **Yandex ML School Kazakhstan** as one of 32 participants from 822 
 - **Machine learning** · Python, NumPy, pandas, scikit-learn, XGBoost, TensorFlow/Keras
 - **Computer vision** · OpenCV, YOLO, EasyOCR
 - **Engineering** · FastAPI, Flask, NetworkX, pytest
-
-**Research interests** · Numerical optimization, forecasting, computer vision and natural language processing
