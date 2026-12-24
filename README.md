@@ -1,8 +1,10 @@
 # Aruzhan Tuletbekova
 
-Machine Learning Engineer based in Astana, Kazakhstan. I work on demand forecasting, delivery time estimation and computer vision.
+Machine Learning Engineer based in Astana, Kazakhstan.
 
-I hold a BSc in Mathematics from Nazarbayev University and am pursuing an MSc in Computer Science. I was one of 32 students selected from 822 applicants for **Yandex ML School Kazakhstan**.
+BSc in Mathematics from Nazarbayev University, currently pursuing an MSc in Computer Science.
+
+Selected for **Yandex ML School Kazakhstan** — 32 participants out of 822 applicants.
 
 [LinkedIn](https://www.linkedin.com/in/aruzhan-tuletbekova-87a45b21a)
 
