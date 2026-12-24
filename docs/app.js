@@ -101,22 +101,26 @@ function loadOCR(){
 }
 function ocr(){
  layout('license-plate-recognition-api','Read an identifier','Explore saved OCR examples or run text recognition on a photo in your browser.',
- choices('image','Example',['Vehicle 1','Vehicle 2','Container'])+'<label>Or choose a JPEG or PNG · up to 5 MiB<input id="upload" type="file" accept="image/png,image/jpeg"></label>'+choices('kind','Identifier',['License plate','Container ID'])+'<button id="run">Read image</button><p style="margin-top:12px;font-size:13px" id="status" role="status" class="note"></p><small>Browser engine · Tesseract.js<br>For best results use a close crop. Your photo stays in this tab. The first run downloads OCR files from a CDN.</small>',
- 'The Python API uses YOLO and EasyOCR. This browser version uses Tesseract.js without a detector. The examples start with selected text from an offline Tesseract run. Running recognition again can give different text. For a plate, select the relevant line or correct the text. Container matching checks four letters and seven digits only, without checksum validation.');
+ choices('image','Example',['Vehicle 1 · low resolution','Vehicle 2 · angled plate','Container'])+'<label>Or choose a JPEG or PNG · up to 5 MiB<input id="upload" type="file" accept="image/png,image/jpeg"></label>'+choices('kind','Identifier',['License plate','Container ID'])+'<button id="run">Read image</button><p style="margin-top:12px;font-size:13px" id="status" role="status" class="note"></p><small>Browser engine · Tesseract.js<br>For best results use a close crop. Your photo stays in this tab. The first run downloads OCR files from a CDN.</small>',
+ 'The Python API uses YOLO and EasyOCR. This browser version uses Tesseract.js without a detector. The examples start with selected text from an offline Tesseract run. Running recognition again can give different text. The plate heuristic picks a long line with digits. It can miss small characters or confuse similar digits. Correct the text directly if needed. Container matching checks four letters and seven digits only, without checksum validation.');
  const samples=[['car_license_plate_1.jpeg','12HHS76'],['car_license_plate_2.jpg','BT 43119'],['container_1.jpg','KBRU 152036 7']];
- $('result').innerHTML='<img id="preview" alt="Selected example"><label>OCR text · editable<input id="raw" type="text" maxlength="250"></label><small>Normalized identifier</small><div id="recognized" aria-live="polite"></div>';
+ $('result').innerHTML='<img id="preview" alt="Selected example"><label>OCR text · editable<input id="raw" type="text" maxlength="250"></label><small>Normalized identifier</small><div id="recognized" aria-live="polite"></div><small id="verification"></small>';
  const img=$('preview'),raw=$('raw'),kind=$('kind'),file=$('upload'),pick=$('image'),status=$('status'),run=$('run');
  function clean(){
  const text=raw.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
  const code=kind.selectedIndex?text.match(/[A-Z]{4}[0-9]{7}/)?.[0]:text;
- if(run.isConnected)$('recognized').textContent=code||'No match';
+ if(!run.isConnected)return;
+ $('recognized').textContent=code||'No match';
+ const reference=[null,'BT43110','KBRU1520367'][pick.selectedIndex];
+ $('verification').textContent=reference ? (code===reference?'Matches the example identifier.':'Check against the image · expected '+reference) : 'Check the result against the image.';
  }
  function sample(){
  const i=pick.selectedIndex;
  if(i<0)return;
  if(imageURL)URL.revokeObjectURL(imageURL);
- file.value='';img.src=samples[i][0];img.alt=pick.value;raw.value=samples[i][1];kind.selectedIndex=+(i===2);status.textContent='Saved example · offline Tesseract';clean();
+ file.value='';img.src=samples[i][0];img.alt=pick.value;raw.value=samples[i][1];kind.selectedIndex=+(i===2);status.textContent=i===2?'Saved example · press Read image to run again.':'Challenging example · saved OCR contains errors. Check the photo and edit the text.';clean();
  }
+ pick.selectedIndex=2;
  raw.oninput=kind.onchange=clean;pick.onchange=sample;sample();
  file.onchange=()=>{
  const f=file.files[0];if(!f)return;
@@ -137,7 +141,7 @@ function ocr(){
  const start=performance.now(),{data}=await worker.recognize(img);
  const lines=data.text.split('\n').map(x=>x.trim()).filter(Boolean);
  const best=lines.filter(l=>/\d/.test(l)).sort((a,b)=>b.replace(/\W/g,'').length-a.replace(/\W/g,'').length)[0];
- raw.value=kind.selectedIndex?lines.join(' '):best||lines[0]||'';
+ raw.value=kind.selectedIndex?lines.join(' '):best||'';
  clean();status.textContent='Browser OCR · '+Math.round(performance.now()-start)+' ms. Verify the text below.';
  }catch(e){status.textContent='Could not read the image. Check your connection or try a different photo. Text unchanged.'}
  finally{controls.forEach(c=>c.disabled=false);if(worker)worker.terminate()}
