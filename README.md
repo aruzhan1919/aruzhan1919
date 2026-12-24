@@ -1,22 +1,23 @@
 # Aruzhan Tuletbekova
 
-Mathematics graduate from Nazarbayev University, currently pursuing an MSc in Computer Science.
+Machine Learning Engineer based in Astana, Kazakhstan. I work on demand forecasting, delivery time estimation and computer vision.
 
-My interests lie in machine learning, mathematical optimization and their applications to real-world problems.
+I hold a BSc in Mathematics from Nazarbayev University and am pursuing an MSc in Computer Science. I was one of 32 students selected from 822 applicants for **Yandex ML School Kazakhstan**.
 
-Selected for **Yandex ML School Kazakhstan** as one of 32 participants from 822 applicants.
+[LinkedIn](https://www.linkedin.com/in/aruzhan-tuletbekova-87a45b21a)
 
 ## Selected projects
 
-- [Customer satisfaction regression](https://github.com/aruzhan1919/customer-satisfaction-prediction) — Compare classical regressors and a neural network on the same customer satisfaction task.
-- [Image OCR and seasonal forecasting](https://github.com/aruzhan1919/ocr-and-forecasting-api) — Extract identifiers from images and serve a seasonal regression baseline through FastAPI.
-- [Parking search in Astana](https://github.com/aruzhan1919/parking-finder) — Rank parking options by driving time and walking distance on an Astana road network.
-- [Food delivery time prediction](https://github.com/aruzhan1919/delivery-time-prediction) — Tune tree ensembles and examine how target clipping affects delivery estimates.
-- [Retail demand for Favorita stores](https://github.com/aruzhan1919/retail-demand-forecasting) — Predict sales for one retail item using lag features, store attributes and calendar events.
-- [Numerical derivatives and gradient checks](https://github.com/aruzhan1919/numerical-gradient-checking/tree/programming-exercise-1) — Check analytical gradients and trace the effect of step size on numerical error.
+| Project | What I built and measured |
+| --- | --- |
+| [Retail demand forecasting](https://github.com/aruzhan1919/retail-demand-forecasting) | Forecast weekly sales for one item across 53 stores. Gradient boosting reduced MAE by **8.1%** over a trailing seven-day mean across eight rolling backtests. |
+| [Delivery time prediction](https://github.com/aruzhan1919/delivery-time-prediction) | Estimated delivery time before preparation finished. Ridge regression achieved **8.54 minutes MAE** on 200 held-out orders, a **51.1%** improvement over the training median. |
+| [Vehicle and container OCR](https://github.com/aruzhan1919/ocr-and-forecasting-api) | Combined YOLO detection and EasyOCR to read license plates and container IDs through FastAPI. |
+| [Customer satisfaction](https://github.com/aruzhan1919/customer-satisfaction-prediction) | Tested which features matter on 7,689 held-out customers. Adding product and service ratings to profile data reduced MAE from **13.03 to 5.52 points**. |
 
 ## Technical skills
 
 - **Machine learning** · Python, NumPy, pandas, scikit-learn, XGBoost, TensorFlow/Keras
-- **Computer vision** · OpenCV, YOLO, EasyOCR
-- **Engineering** · FastAPI, Flask, NetworkX, pytest
+- **Computer vision** · YOLO, OpenCV, EasyOCR
+- **Engineering** · FastAPI, Flask, pytest
+- **Mathematics** · Optimization, numerical methods, linear algebra
